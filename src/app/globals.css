@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/*
+ * Provisional tokens. Spotter's visual world is not decided yet (no DESIGN.md);
+ * these keep the scaffold neutral and legible, and are the single place the
+ * next design pass replaces. Light theme only for now.
+ */
+:root {
+  --canvas: #f4f4f0;
+  --surface: #ffffff;
+  --sunken: #ebebe6;
+  --line: #deded8;
+  --ink: #1a1a18;      /* 17.4:1 on surface */
+  --ink-2: #5a5a55;    /* 6.9:1 on surface */
+  --ink-3: #6e6e68;    /* 4.65:1 on canvas, the floor for small text */
+  --action: #1a1a18;
+  --on-action: #ffffff;
+  --star: #a65f00;
+  --focus: #1f5fbf;
+
+  /* The six coach accent colors (SPEC: "צבע הדגשה מתוך 6 צבעים").
+     Each holds >= 5.5:1 against white text. */
+  --accent-1: #1f5fbf;
+  --accent-2: #0f7668;
+  --accent-3: #2e7533;
+  --accent-4: #6b3fa0;
+  --accent-5: #b4234a;
+  --accent-6: #9a4f00;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-star: var(--star);
+  --color-focus: var(--focus);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Arial, "Noto Sans Hebrew", sans-serif;
+}
+
+html {
+  /* rem-based sizes follow the system text size setting. */
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--line) transparent;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--focus) 22%, transparent);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+input,
+select,
+textarea {
+  caret-color: var(--focus);
+  accent-color: var(--action);
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+/* Prices, ratings and counts align in lists. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
