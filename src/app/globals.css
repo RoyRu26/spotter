@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
 /*
- * Provisional tokens. Spotter's visual world is not decided yet (no DESIGN.md);
- * these keep the scaffold neutral and legible, and are the single place the
- * next design pass replaces. Light theme only for now.
+ * Spotter visual system: "driver card".
+ * Black track, white type, thin vertical grid lines, giant condensed numerals.
+ * Electric blue is the single brand action colour; each coach's accent fills
+ * solid stat tiles with white numerals. Dark only (evening, phone in hand).
+ * Mobile is one phone-width column; from lg the track opens to the full width.
  */
 :root {
-  --canvas: #f4f4f0;
-  --surface: #ffffff;
-  --sunken: #ebebe6;
-  --line: #deded8;
-  --ink: #1a1a18;      /* 17.4:1 on surface */
-  --ink-2: #5a5a55;    /* 6.9:1 on surface */
-  --ink-3: #6e6e68;    /* 4.65:1 on canvas, the floor for small text */
-  --action: #1a1a18;
-  --on-action: #ffffff;
-  --star: #a65f00;
-  --focus: #1f5fbf;
+  --canvas: #000000;
+  --raised: #161616;     /* chips, inputs, pressed rows */
+  --line: rgb(255 255 255 / 0.14);
+  --line-strong: rgb(255 255 255 / 0.32);
+  --ink: #ffffff;        /* 21:1 */
+  --ink-2: #b8b8b8;      /* 10.4:1 */
+  --ink-3: #8c8c8c;      /* 6.4:1, floor for small text */
+  --signal: #2f6bff;     /* brand action; white text on it 4.5:1, as text on black 4.7:1 */
+  --on-signal: #ffffff;
+  --danger: #ff7a7a;     /* form errors, 8.6:1 on black */
+  --focus: #ffffff;      /* white ring reads on black and on every coach accent */
 
-  /* The six coach accent colors (SPEC: "צבע הדגשה מתוך 6 צבעים").
-     Each holds >= 5.5:1 against white text. */
-  --accent-1: #1f5fbf;
+  /* Coach accent colours (SPEC: one of six). Solid fills with white text, each >= 5.5:1. */
+  --accent-1: #4b5563;   /* graphite: kept off blue so it never reads as the action colour */
   --accent-2: #0f7668;
   --accent-3: #2e7533;
   --accent-4: #6b3fa0;
@@ -30,23 +31,24 @@
 
 @theme inline {
   --color-canvas: var(--canvas);
-  --color-surface: var(--surface);
-  --color-sunken: var(--sunken);
+  --color-raised: var(--raised);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
-  --color-action: var(--action);
-  --color-on-action: var(--on-action);
-  --color-star: var(--star);
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
   --color-focus: var(--focus);
-  --font-sans: system-ui, -apple-system, "Segoe UI", Arial, "Noto Sans Hebrew", sans-serif;
+  --color-danger: var(--danger);
+  --font-sans: var(--font-heebo), system-ui, sans-serif;
+  --font-display: var(--font-anton), var(--font-heebo), sans-serif;
 }
 
 html {
-  /* rem-based sizes follow the system text size setting. */
   -webkit-text-size-adjust: 100%;
-  scrollbar-color: var(--line) transparent;
+  color-scheme: dark;
+  scrollbar-color: var(--line-strong) transparent;
 }
 
 body {
@@ -57,30 +59,78 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--focus) 22%, transparent);
-  color: var(--ink);
+  background: var(--signal);
+  color: var(--on-signal);
 }
 
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
-  border-radius: 6px;
 }
 
 input,
 select,
 textarea {
-  caret-color: var(--focus);
-  accent-color: var(--action);
+  caret-color: var(--signal);
+  accent-color: var(--signal);
 }
 
 a {
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.25em;
 }
 
-/* Prices, ratings and counts align in lists. */
+/* The shekel sign is set in the body face: Anton has no glyph for it. */
+.currency {
+  font-family: var(--font-heebo), sans-serif;
+  font-weight: 700;
+}
+
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Display numerals and names: condensed, tight, set solid. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  /* Anton ships one weight; never fake a bold on it. */
+  font-synthesis: none;
+  line-height: 0.88;
+  letter-spacing: 0;
+  /* Set in capitals, like the names and numbers on a car. */
+  text-transform: uppercase;
+}
+
+/* The track: thin vertical lines at thirds behind the whole app column. */
+.track-lines {
+  background-image:
+    linear-gradient(var(--line), var(--line)),
+    linear-gradient(var(--line), var(--line));
+  background-size: 1px 100%, 1px 100%;
+  background-position: 33.333% 0, 66.666% 0;
+  background-repeat: no-repeat;
+}
+/* Wide screens: the layout's own borders (sidebar, table, grid slots) draw
+   the track; free-floating lines would cross them. */
+@media (width >= 64rem) {
+  .track-lines {
+    background-image: none;
+  }
+}
+
+/* Coach page: one orchestrated moment, the price numeral rising into place. */
+@keyframes numeral-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(12%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+.numeral-in {
+  animation: numeral-in 700ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -89,5 +139,48 @@ a {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
   }
+}
+
+/*
+ * Cursor light. PointerGlow writes the pointer's viewport position to --mx/--my
+ * on <html>. A glow grid is a CSS grid whose 1px gaps are its lines: the
+ * container paints the line colour plus a blue light fixed to the viewport, the
+ * cells paint black on top. So only the lines near the cursor light up, and a
+ * cell's hover fills its interior without touching the lines.
+ */
+@utility glow-grid {
+  background-color: var(--line);
+  background-image: radial-gradient(
+    circle 20rem at var(--mx, -100vmax) var(--my, -100vmax),
+    #8fb0ff,
+    var(--signal) 20%,
+    rgb(47 107 255 / 0.4) 50%,
+    transparent 80%
+  );
+  background-attachment: fixed;
+}
+
+/* Landing headline lines rise into place, staggered by --delay. */
+.rise {
+  animation: numeral-in 800ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) both;
+}
+
+/*
+ * Start lights: five grid cells light up one by one, then all go out together
+ * (lights out), and the headline rises. Each light runs from its own delay to
+ * the shared lights-out moment, so no fill-mode is needed: before and after,
+ * the cell is its normal black.
+ */
+@keyframes start-light {
+  from,
+  to {
+    background-color: var(--signal);
+  }
+}
+.start-light {
+  --step: 180ms;
+  --out: calc(var(--step) * 5 + 320ms);
+  animation: start-light calc(var(--out) - var(--i) * var(--step)) linear calc(200ms + var(--i) * var(--step));
 }

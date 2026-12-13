@@ -46,3 +46,6 @@ next-env.d.ts
 
 # private product spec, kept local
 SPEC.md
+
+# design tool state (Impeccable, no longer used)
+.impeccable/

@@ -14,7 +14,8 @@ import type { CoachProfile } from "./types";
 
 const base: CoachProfile = {
   id: "t1",
-  name: "בדיקה",
+  name: "Test Coach",
+  gender: "female",
   sportIds: ["running"],
   headline: "",
   yearsExperience: 1,
@@ -25,9 +26,9 @@ const base: CoachProfile = {
   equipment: "coach",
   levels: ["beginner"],
   audiences: ["adults"],
-  languages: ["עברית"],
+  languages: ["Hebrew"],
   locationTypes: ["outdoors"],
-  city: "תל אביב",
+  city: "Tel Aviv",
   accentColor: "accent-1",
   galleryCount: 0,
   hasVideo: false,
@@ -41,8 +42,8 @@ const base: CoachProfile = {
 const coach = (over: Partial<CoachProfile>): CoachProfile => ({ ...base, ...over });
 
 describe("mock data", () => {
-  it("has about 15 approved coaches across several sports", () => {
-    expect(coaches.length).toBe(15);
+  it("has about 18 approved coaches across several sports", () => {
+    expect(coaches.length).toBe(18);
     expect(new Set(coaches.flatMap((c) => c.sportIds)).size).toBeGreaterThanOrEqual(5);
   });
   it("includes new coaches with no reviews, and no kids audience (off in MVP)", () => {
@@ -69,6 +70,10 @@ describe("matches", () => {
   it("filters by format", () => {
     expect(matches(coach({ formats: ["group"], pricePersonal: undefined }), { sport: "running", format: "personal" })).toBe(false);
   });
+  it("filters by coach gender", () => {
+    expect(matches(coach({}), { sport: "running", gender: "female" })).toBe(true);
+    expect(matches(coach({}), { sport: "running", gender: "male" })).toBe(false);
+  });
   it("compares max price against the chosen format, or the cheapest offered", () => {
     expect(matches(base, { sport: "running", maxPrice: 100 })).toBe(true); // group 60
     expect(matches(base, { sport: "running", maxPrice: 100, format: "personal" })).toBe(false);
@@ -83,7 +88,7 @@ describe("matches", () => {
     expect(matches(base, { sport: "running", locationTypes: ["online"] })).toBe(false);
   });
   it("filters by city, level and audience", () => {
-    expect(matches(base, { sport: "running", city: "רמת גן" })).toBe(false);
+    expect(matches(base, { sport: "running", city: "Ramat Gan" })).toBe(false);
     expect(matches(base, { sport: "running", level: "advanced" })).toBe(false);
     expect(matches(base, { sport: "running", audience: "teens" })).toBe(false);
   });
@@ -140,6 +145,7 @@ describe("URL round trip", () => {
     const f = {
       sport: "yoga",
       format: "personal" as const,
+      gender: "male" as const,
       maxPrice: 250,
       locationTypes: ["online" as const, "client_home" as const],
       times: ["evening" as const],

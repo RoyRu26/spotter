@@ -32,35 +32,35 @@ MVP success means proving that clients find and book coaches through the app, an
 
 Two things a Google search, Facebook group or coach's Instagram can't offer together:
 
-1. **A client channel for coaches who don't have one.** A coach gets a finished, credible page and incoming requests without building a site or audience. New coaches are not buried: with no reviews they show a "חדש ב-Spotter" label instead of a zero rating.
+1. **A client channel for coaches who don't have one.** A coach gets a finished, credible page and incoming requests without building a site or audience. New coaches are not buried: with no reviews they show a "New on Spotter" label instead of a zero rating.
 2. **Built for beginners.** Filters answer beginner barriers directly: level, "the coach brings the equipment", location type (at the coach's, at my home, outdoors, online), format, and price. Uniform pages make coaches easy to compare.
 
-Supporting trust mechanisms: admin-checked certificates ("תעודה נבדקה" badge), and reviews only from clients whose session actually took place.
+Supporting trust mechanisms: admin-checked certificates ("Verified certificate" badge), and reviews only from clients whose session actually took place.
 
 ## Operating Context
 
-- Core journey: booking request → coach approves within 24h (otherwise it expires) → session → coach marks "התקיים" / "לא התקיים" → client may review within 14 days.
+- Core journey: booking request → coach approves within 24h (otherwise it expires) → session → coach marks the session as held / not held → client may review within 14 days.
 - Payment happens outside the app in the MVP; in-app payment and commission arrive in phase 5.
 - Contact details and training address are revealed to both sides only after a booking is confirmed.
 - Push reminders 24h and 2h before a session; coaches are notified of each new request.
-- Client bottom navigation: חיפוש, הזמנות, פרופיל. Coach: הזמנות, יומן, הדף שלי, פרופיל.
+- Client navigation: Search, Bookings, Profile. Coach: Bookings, Calendar, My page, Profile.
 - Launch scope: one sport in one region, about 20 active coaches. The product is built for all sports; expansion adds sports and regions without code changes. Launch sport and region are still undecided.
 
 ## Capabilities and Constraints
 
-- 13 app screens plus a web admin console (see SPEC.md, "מסכים").
+- 13 app screens plus a web admin console (see SPEC.md, screens section).
 - Coach page is a fixed template built from fields. Coaches may only choose a cover image, one accent color out of 6, and gallery order. They cannot change fonts, layout or field order. Every page must therefore look good with any of the 6 accents and with missing optional fields (bio, gallery, video).
 - Sensitive edits (certificates, children audience, name) send a page back to approval; price and bio edits publish immediately.
 - Sport is the only required search filter. Empty results suggest removing the most restrictive filter with a live count.
 - Children audience is disabled in the MVP pending legal review.
-- Language: Hebrew first, RTL; structure must be ready to add English.
+- Language: English, LTR (decided December 2026: the product is presented in English). Structure stays ready to add Hebrew (RTL) later: logical CSS properties only, all labels in one file.
 - Performance: search results under 1s for 1,000 coaches; list images resized before display.
 - Out of MVP: in-app payment and commission, full chat, subscriptions and punch cards, AI-written page draft, client web app beyond the mobile web.
 - Open decisions: launch sport and region; chat in MVP vs. the booking message; commission rates; payment provider; legal applicability of the background-check law to independent coaches; AI page draft later.
 
 ## Brand Commitments
 
-Name only: **Spotter**. No logo, palette, typography or defined voice yet. Hebrew copy conventions (addressing users, gendered forms) are undecided.
+Name: **Spotter**. Visual direction is the motorsport "driver card" world in `src/app/globals.css`: black track, Anton display type, electric blue (#2F6BFF) as the single action colour. No logo yet.
 
 ## Evidence on Hand
 
@@ -76,4 +76,4 @@ None yet: no real coaches, reviews, photos, testimonials, ratings or usage data.
 
 ## Accessibility & Inclusion
 
-Support system text size, sufficient color contrast (including across all 6 coach accent colors), and screen-reader labels on every button. Full RTL support with English readiness.
+Support system text size, sufficient color contrast (including across all 6 coach accent colors), and screen-reader labels on every button. English LTR, with the layout kept ready for Hebrew RTL.

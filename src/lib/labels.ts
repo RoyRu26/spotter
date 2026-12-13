@@ -1,11 +1,12 @@
-// Hebrew display labels for every enum value. Kept in one place so an English
-// locale can be added later without touching components.
+// English display labels for every enum value. Kept in one place so another
+// locale (Hebrew) can be added later without touching components.
 
 import type {
   Audience,
   CancellationPolicy,
   EquipmentProvider,
   Format,
+  Gender,
   Level,
   LocationType,
   SortKey,
@@ -13,78 +14,89 @@ import type {
 } from "./types";
 
 export const formatLabels: Record<Format, string> = {
-  personal: "אישי",
-  group: "קבוצתי",
+  personal: "Personal",
+  group: "Group",
+};
+
+export const genderLabels: Record<Gender, string> = {
+  female: "Woman",
+  male: "Man",
+};
+
+/** Chip text for the coach gender filter. */
+export const genderFilterLabels: Record<Gender, string> = {
+  female: "Female coach",
+  male: "Male coach",
 };
 
 export const levelLabels: Record<Level, string> = {
-  beginner: "מתחילים",
-  intermediate: "בינוני",
-  advanced: "מתקדמים",
+  beginner: "Beginner",
+  intermediate: "Intermediate",
+  advanced: "Advanced",
 };
 
 export const audienceLabels: Record<Audience, string> = {
-  adults: "מבוגרים",
-  teens: "נוער",
-  kids: "ילדים",
+  adults: "Adults",
+  teens: "Teens",
+  kids: "Kids",
 };
 
 export const locationTypeLabels: Record<LocationType, string> = {
-  coach_place: "אצל המאמן",
-  client_home: "בבית שלי",
-  outdoors: "בחוץ",
-  online: "אונליין",
+  coach_place: "At the coach's place",
+  client_home: "At my home",
+  outdoors: "Outdoors",
+  online: "Online",
 };
 
 export const equipmentLabels: Record<EquipmentProvider, string> = {
-  coach: "המאמן מביא ציוד",
-  client: "צריך ציוד משלך",
+  coach: "Coach brings the equipment",
+  client: "Bring your own equipment",
 };
 
 export const equipmentFilterLabels = {
-  has_own: "יש לי ציוד",
-  coach_brings: "המאמן מביא",
+  has_own: "I have my own",
+  coach_brings: "Coach brings it",
 } as const;
 
 export const timeOfDayLabels: Record<TimeOfDay, string> = {
-  morning: "בוקר",
-  noon: "צהריים",
-  evening: "ערב",
-  weekend: "סוף שבוע",
+  morning: "Morning",
+  noon: "Midday",
+  evening: "Evening",
+  weekend: "Weekend",
 };
 
 export const sortLabels: Record<SortKey, string> = {
-  recommended: "מומלץ",
-  price: "מחיר",
-  rating: "דירוג",
+  recommended: "Recommended",
+  price: "Price",
+  rating: "Rating",
 };
 
 export const cancellationLabels: Record<CancellationPolicy, string> = {
-  flexible_24h: "ביטול חינם עד 24 שעות לפני",
-  moderate_48h: "ביטול חינם עד 48 שעות לפני",
-  strict_72h: "ביטול חינם עד 72 שעות לפני",
+  flexible_24h: "Free cancellation up to 24 hours before",
+  moderate_48h: "Free cancellation up to 48 hours before",
+  strict_72h: "Free cancellation up to 72 hours before",
 };
 
-export const weekdayLabels = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"] as const;
+export const weekdayLabels = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
 
 /** Labels for each filter key, used by "remove X" suggestions and chips. */
 export const filterNameLabels = {
-  format: "פורמט",
-  maxPrice: "מחיר מקסימלי",
-  equipment: "ציוד",
-  city: "עיר",
-  locationTypes: "סוג מקום",
-  level: "רמה",
-  audience: "קהל",
-  times: "זמינות",
-  minRating: "דירוג",
+  format: "format",
+  gender: "coach gender",
+  maxPrice: "max price",
+  equipment: "equipment",
+  city: "city",
+  locationTypes: "place",
+  level: "level",
+  audience: "audience",
+  times: "availability",
+  minRating: "rating",
 } as const;
 
 export function formatPrice(n: number): string {
-  // Hebrew convention: amount, then the sign. The no-break space keeps them together.
-  return `${n.toLocaleString("he-IL")} ₪`;
+  return `₪${n.toLocaleString("en-US")}`;
 }
 
 export function pluralCoaches(n: number): string {
-  return n === 1 ? "מאמן אחד" : `${n} מאמנים`;
+  return n === 1 ? "1 coach" : `${n} coaches`;
 }

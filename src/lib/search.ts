@@ -7,6 +7,7 @@ import type { CoachProfile, Format, SearchFilters, TimeOfDay } from "./types";
 /** Optional filters, i.e. everything a user can remove. Sport is required and sort is not a filter. */
 export const optionalFilterKeys = [
   "format",
+  "gender",
   "maxPrice",
   "equipment",
   "city",
@@ -57,6 +58,7 @@ export function matches(coach: CoachProfile, f: SearchFilters): boolean {
   if (coach.status !== "approved") return false;
   if (!f.sport || !coach.sportIds.includes(f.sport)) return false;
   if (f.format && !coach.formats.includes(f.format)) return false;
+  if (f.gender && coach.gender !== f.gender) return false;
   if (f.maxPrice !== undefined) {
     const price = priceFor(coach, f.format);
     if (price === undefined || price > f.maxPrice) return false;
@@ -74,7 +76,7 @@ export function matches(coach: CoachProfile, f: SearchFilters): boolean {
 
 // "Recommended" blends rating with review count. A new coach scores at the
 // prior, which sits mid-pack, so having no reviews never buries them (SPEC:
-// "מאמנים חדשים"). Proximity joins the blend once real locations exist.
+// "new coaches"). Proximity joins the blend once real locations exist.
 const PRIOR_MEAN = 4.2;
 const PRIOR_WEIGHT = 3;
 

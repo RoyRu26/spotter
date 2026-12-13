@@ -3,6 +3,7 @@ import {
   equipmentFilterLabels,
   formatLabels,
   formatPrice,
+  genderFilterLabels,
   levelLabels,
   locationTypeLabels,
   timeOfDayLabels,
@@ -15,8 +16,10 @@ export function describeFilter(key: OptionalFilterKey, f: SearchFilters): string
   switch (key) {
     case "format":
       return f.format ? formatLabels[f.format] : "";
+    case "gender":
+      return f.gender ? genderFilterLabels[f.gender] : "";
     case "maxPrice":
-      return f.maxPrice !== undefined ? `עד ${formatPrice(f.maxPrice)}` : "";
+      return f.maxPrice !== undefined ? `Up to ${formatPrice(f.maxPrice)}` : "";
     case "equipment":
       return f.equipment ? equipmentFilterLabels[f.equipment] : "";
     case "city":
@@ -30,6 +33,6 @@ export function describeFilter(key: OptionalFilterKey, f: SearchFilters): string
     case "times":
       return (f.times ?? []).map((t) => timeOfDayLabels[t]).join(", ");
     case "minRating":
-      return "דירוג 4 ומעלה";
+      return "Rated 4+";
   }
 }

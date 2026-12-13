@@ -7,10 +7,13 @@ export interface Sport {
   id: SportId;
   nameHe: string;
   nameEn: string;
+  /** Optional short clarifier shown beside the name in small type, e.g. "Gym training". */
+  detailEn?: string;
   active: boolean;
 }
 
 export type Format = "personal" | "group";
+export type Gender = "female" | "male";
 export type Level = "beginner" | "intermediate" | "advanced";
 export type Audience = "adults" | "teens" | "kids";
 export type LocationType = "coach_place" | "client_home" | "outdoors" | "online";
@@ -36,6 +39,9 @@ export interface CoachProfile {
   id: string;
   /** Owning user's display name (users.name). */
   name: string;
+  gender: Gender;
+  /** Profile photo URL. Missing means the initials plate stands in. */
+  photo?: string;
   sportIds: SportId[];
   headline: string;
   bio?: string;
@@ -82,6 +88,7 @@ export type SortKey = "recommended" | "price" | "rating";
 export interface SearchFilters {
   sport?: SportId;
   format?: Format;
+  gender?: Gender;
   maxPrice?: number;
   equipment?: "has_own" | "coach_brings";
   city?: string;

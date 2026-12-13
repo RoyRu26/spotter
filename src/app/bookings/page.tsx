@@ -1,12 +1,12 @@
 import { ComingSoon } from "@/components/ComingSoon";
 
-export const metadata = { title: "הזמנות · Spotter" };
+export const metadata = { title: "Bookings · Spotter" };
 
 export default function BookingsPage() {
   return (
     <ComingSoon
-      title="ההזמנות שלי"
-      body="כאן יופיעו האימונים הקרובים וההיסטוריה שלך. המסך ייבנה יחד עם זרימת בקשת ההזמנה."
+      title="My bookings"
+      body="Your upcoming sessions and history will show up here. This screen comes with the booking request flow."
     />
   );
 }

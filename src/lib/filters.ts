@@ -1,13 +1,14 @@
 // URL ⇄ SearchFilters. Filters live in the query string so a search is
 // shareable and the back button works. Unknown or invalid values are dropped.
 
-import type { Audience, Format, Level, LocationType, SearchFilters, SortKey, TimeOfDay } from "./types";
+import type { Audience, Format, Gender, Level, LocationType, SearchFilters, SortKey, TimeOfDay } from "./types";
 
 export type RawSearchParams = Record<string, string | string[] | undefined>;
 
 const FORMATS: Format[] = ["personal", "group"];
+const GENDERS: Gender[] = ["female", "male"];
 const LEVELS: Level[] = ["beginner", "intermediate", "advanced"];
-/** "kids" is off in the MVP pending legal review (SPEC: אימות מאמנים). */
+/** "kids" is off in the MVP pending legal review (SPEC: coach verification). */
 const AUDIENCES: Audience[] = ["adults", "teens"];
 const LOCATION_TYPES: LocationType[] = ["coach_place", "client_home", "outdoors", "online"];
 const TIMES: TimeOfDay[] = ["morning", "noon", "evening", "weekend"];
@@ -35,6 +36,7 @@ export function parseFilters(sp: RawSearchParams | URLSearchParams): SearchFilte
   const filters: SearchFilters = {
     sport: first(get("sport")) || undefined,
     format: oneOf(FORMATS, first(get("format"))),
+    gender: oneOf(GENDERS, first(get("gender"))),
     maxPrice: Number.isFinite(price) && price > 0 ? Math.round(price) : undefined,
     equipment: oneOf(EQUIPMENT, first(get("equipment"))),
     city: first(get("city")) || undefined,
@@ -54,6 +56,7 @@ export function serializeFilters(f: SearchFilters): string {
   const p = new URLSearchParams();
   if (f.sport) p.set("sport", f.sport);
   if (f.format) p.set("format", f.format);
+  if (f.gender) p.set("gender", f.gender);
   if (f.maxPrice !== undefined) p.set("maxPrice", String(f.maxPrice));
   if (f.equipment) p.set("equipment", f.equipment);
   if (f.city) p.set("city", f.city);

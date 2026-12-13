@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 /** Goes back in history (keeping the user's filters), or to a fallback when opened directly. */
@@ -9,12 +9,11 @@ export function BackButton({ fallback = "/search", className = "" }: { fallback?
   return (
     <button
       type="button"
-      aria-label="חזרה"
+      aria-label="Back"
       onClick={() => (window.history.length > 1 ? router.back() : router.push(fallback))}
-      className={`inline-flex size-10 items-center justify-center rounded-full ${className}`}
+      className={`inline-flex size-11 items-center justify-center ${className}`}
     >
-      {/* In RTL, "back" points right. */}
-      <ArrowRight aria-hidden className="size-5" />
+      <ArrowLeft aria-hidden className="size-5" />
     </button>
   );
 }

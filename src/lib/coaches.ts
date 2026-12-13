@@ -2,10 +2,12 @@
 // in-memory demo data; with Supabase each body becomes a query (add "use cache"
 // with a cacheLife where results can be shared), and the signatures stay.
 
+import { applyDraft } from "./coachEdit";
 import { coaches } from "./data/coaches";
 import { reviews } from "./data/reviews";
 import { sports } from "./data/sports";
 import { countMatches, mostRestrictiveFilter, search } from "./search";
+import { getSession, type PageStatus } from "./session";
 import type { CoachProfile, Review, SearchFilters, Sport } from "./types";
 
 export async function listSports(): Promise<Sport[]> {
@@ -47,4 +49,13 @@ export async function listCities(): Promise<string[]> {
   return [...new Set(coaches.filter((c) => c.status === "approved").map((c) => c.city))].sort((a, b) =>
     a.localeCompare(b, "he"),
   );
+}
+
+/** The signed-in coach's page with their edits applied, or null for a guest. */
+export async function getOwnCoach(): Promise<{ coach: CoachProfile; status: PageStatus } | null> {
+  const session = await getSession();
+  if (!session) return null;
+  const stored = coaches.find((c) => c.id === session.coachId);
+  if (!stored) return null;
+  return { coach: applyDraft(stored, session.draft), status: session.status };
 }
