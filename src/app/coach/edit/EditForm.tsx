@@ -1,5 +1,6 @@
 "use client";
 
+import { SportIcon } from "@/components/SportIcon";
 import { Check, X } from "lucide-react";
 import Link from "next/link";
 import { startTransition, useActionState, useEffect, useRef, useState, type ReactNode } from "react";
@@ -142,7 +143,7 @@ export function EditForm({
           legend="Sports"
           hint={`Up to ${LIMITS.sports}`}
           values={v.sportIds}
-          options={sports.map((s) => ({ value: s.id, label: s.nameEn }))}
+          options={sports.map((s) => ({ value: s.id, label: <><SportIcon sport={s.id} className="me-2 size-5 shrink-0" />{s.nameEn}</> }))}
           onChange={(x) => set("sportIds", x)}
           error={e.sportIds}
         />

@@ -42,7 +42,7 @@ export function FieldError({ id, error }: { id?: string; error?: string }) {
   );
 }
 
-export type Option<T> = { value: T; label: string; disabled?: boolean };
+export type Option<T> = { value: T; label: ReactNode; disabled?: boolean };
 
 /** Single choice, with an optional "all" option; a native radio group under the styling. */
 export function Segmented<T extends string>({
@@ -80,10 +80,10 @@ export function Segmented<T extends string>({
               key={o.value || "all"}
               className={`inline-flex min-h-11 items-center border px-4 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus ${
                 o.disabled
-                  ? "cursor-not-allowed border-line text-ink-3 line-through"
+                  ? "cursor-not-allowed border-line bg-canvas text-ink-3 line-through"
                   : checked
                     ? "cursor-pointer border-signal bg-signal font-semibold text-on-signal"
-                    : "cursor-pointer border-line-strong text-ink hover:border-ink"
+                    : "cursor-pointer border-line-strong bg-canvas text-ink hover:border-ink"
               }`}
             >
               <input
@@ -136,10 +136,10 @@ export function ToggleChips<T extends string>({
               key={o.value}
               className={`inline-flex min-h-11 items-center border px-4 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus ${
                 o.disabled
-                  ? "cursor-not-allowed border-line text-ink-3 line-through"
+                  ? "cursor-not-allowed border-line bg-canvas text-ink-3 line-through"
                   : checked
                     ? "cursor-pointer border-signal bg-signal font-semibold text-on-signal"
-                    : "cursor-pointer border-line-strong text-ink hover:border-ink"
+                    : "cursor-pointer border-line-strong bg-canvas text-ink hover:border-ink"
               }`}
             >
               <input

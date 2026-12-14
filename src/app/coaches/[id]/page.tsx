@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CoachProfileView } from "@/components/CoachProfileView";
-import { getCoach, getReviews, listCoachIds, listSports } from "@/lib/coaches";
+import { getCoach, getCoachLive, getReviewsLive, listCoachIds, listSports } from "@/lib/coaches";
 
 export async function generateStaticParams() {
   return (await listCoachIds()).map((id) => ({ id }));
@@ -42,9 +42,9 @@ function CoachSkeleton() {
 
 async function CoachDetails({ params }: { params: PageProps<"/coaches/[id]">["params"] }) {
   const { id } = await params;
-  const coach = await getCoach(id);
+  const coach = await getCoachLive(id);
   if (!coach) notFound();
 
-  const [reviews, sports] = await Promise.all([getReviews(coach.id), listSports()]);
+  const [reviews, sports] = await Promise.all([getReviewsLive(coach.id), listSports()]);
   return <CoachProfileView coach={coach} reviews={reviews} sports={sports} />;
 }

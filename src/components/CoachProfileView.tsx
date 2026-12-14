@@ -1,4 +1,5 @@
 import { Flag, ImageIcon, LockKeyhole, PlayCircle } from "lucide-react";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { BackButton } from "./BackButton";
 import { CoachPhoto, NewMark, VerifiedBadge, accentVar } from "./CoachBits";
@@ -220,17 +221,12 @@ export function CoachProfileView({
             <span className="mt-1 block text-xs text-ink-3">per {formatLabels[heroFormat].toLowerCase()} session</span>
           </p>
         )}
-        <button
-          type="button"
-          disabled
-          aria-describedby="booking-soon"
-          className="flex min-h-12 flex-1 flex-col items-center justify-center border-2 border-signal px-4 py-1 font-semibold leading-tight text-signal disabled:cursor-not-allowed"
+        <Link
+          href={`/coaches/${coach.id}/book`}
+          className="flex min-h-12 flex-1 items-center justify-center bg-signal px-4 font-semibold text-on-signal hover:brightness-95"
         >
           Request a booking
-          <span id="booking-soon" className="text-xs font-normal">
-            Coming soon
-          </span>
-        </button>
+        </Link>
       </div>
       )}
       </div>
@@ -260,7 +256,7 @@ function PriceTile({ label, price, note, fill }: { label: string; price: number;
   // Filled in the coach's colour, or outlined on the track. A lone tile spans the row.
   return (
     <div
-      className={`flex flex-col p-4 only:col-span-2 lg:p-6 ${fill ? "text-white" : "border border-line-strong text-ink"}`}
+      className={`flex flex-col p-4 only:col-span-2 lg:p-6 ${fill ? "text-white" : "border border-line-strong bg-canvas text-ink"}`}
       style={fill ? { background: fill } : undefined}
     >
       <dt className="text-sm">{label}</dt>

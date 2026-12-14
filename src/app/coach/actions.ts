@@ -1,32 +1,27 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { diffFields, parsePageForm, touchesSensitive, validatePage, type FieldErrors } from "@/lib/coachEdit";
 import { coaches } from "@/lib/data/coaches";
 import { cities, sports } from "@/lib/data/sports";
-import { clearSession, getSession, writeSession } from "@/lib/session";
+import { getSession, saveCoachPage } from "@/lib/session";
 
-/** Demo sign-in: pick one of the demo coaches. */
-export async function signInAsCoach(formData: FormData) {
-  const coachId = String(formData.get("coachId") ?? "");
-  if (!coaches.some((c) => c.id === coachId)) redirect("/coach/sign-in");
-  await writeSession({ role: "coach", coachId, status: "approved", draft: {} });
-  redirect("/coach");
-}
-
-export async function signOut() {
-  await clearSession();
-  redirect("/");
-}
+/** Who is signed in and what they see changed: drop every page the browser kept. */
+const freshPages = () => revalidatePath("/", "layout");
 
 export type SaveState = { errors: FieldErrors; message?: string };
 
-export async function savePage(_prev: SaveState, formData: FormData): Promise<SaveState> {
+async function signedInCoach() {
   const session = await getSession();
-  if (!session) redirect("/coach/sign-in");
+  if (session?.role !== "coach") redirect("/sign-in?as=coach");
   const stored = coaches.find((c) => c.id === session.coachId);
-  if (!stored) redirect("/coach/sign-in");
+  if (!stored) redirect("/sign-in?as=coach");
+  return { session, stored };
+}
 
+export async function savePage(_prev: SaveState, formData: FormData): Promise<SaveState> {
+  const { session, stored } = await signedInCoach();
   const fields = parsePageForm(
     formData,
     sports.filter((s) => s.active).map((s) => s.id),
@@ -38,15 +33,15 @@ export async function savePage(_prev: SaveState, formData: FormData): Promise<Sa
 
   // Name changes go back to review (SPEC); everything else publishes at once.
   const backToReview = touchesSensitive(stored, fields);
-  const status = backToReview ? "pending" : session.status;
-  await writeSession({ ...session, status, draft: diffFields(stored, fields) });
+  await saveCoachPage(backToReview ? "pending" : session.status, diffFields(stored, fields));
+  freshPages();
   redirect(`/coach?saved=${backToReview ? "review" : "live"}`);
 }
 
 /** Demo only: plays the admin's part so the whole flow can be shown. */
 export async function demoApprove() {
-  const session = await getSession();
-  if (!session) redirect("/coach/sign-in");
-  await writeSession({ ...session, status: "approved" });
+  const { session } = await signedInCoach();
+  await saveCoachPage("approved", session.draft);
+  freshPages();
   redirect("/coach?saved=approved");
 }

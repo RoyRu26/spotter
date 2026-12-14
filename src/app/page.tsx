@@ -1,3 +1,4 @@
+import { SportIcon } from "@/components/SportIcon";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Plate, Rating } from "@/components/CoachBits";
@@ -22,7 +23,7 @@ const steps = [
   },
   {
     title: "Request a booking",
-    body: "The coach accepts, and only then are the phone number and address shared. Bookings open soon.",
+    body: "The coach has 24 hours to accept. Only then are the phone number and address shared.",
   },
 ];
 
@@ -30,8 +31,8 @@ const steps = [
 const HERO_CELLS = 192;
 // A cell lights up the instant the cursor enters and fades out slowly: a trail.
 const CELL = "aspect-square bg-canvas transition-colors duration-1000 hover:bg-signal/35 hover:duration-0";
-// Lights out at 200 + 5 × 180 + 320 ms (see .start-light); the headline goes then.
-const LIGHTS_OUT = 1420;
+// Lights out at 200 + 5 × 90 + 150 ms (see .start-light); the headline goes then.
+const LIGHTS_OUT = 800;
 
 export default async function Home() {
   const [sports, cities, coachIds] = await Promise.all([listSports(), listCities(), listCoachIds()]);
@@ -70,7 +71,7 @@ export default async function Home() {
             <span className="rise block" style={{ "--delay": `${LIGHTS_OUT}ms` } as CSSProperties}>
               Start any sport.
             </span>
-            <span className="rise block" style={{ "--delay": `${LIGHTS_OUT + 140}ms` } as CSSProperties}>
+            <span className="rise block" style={{ "--delay": `${LIGHTS_OUT + 100}ms` } as CSSProperties}>
               With the right coach.
             </span>
           </h1>
@@ -109,9 +110,12 @@ export default async function Home() {
                 href={searchHref({ sport: s.id })}
                 className="group flex min-h-40 flex-col justify-between gap-6 p-4 transition-colors duration-500 hover:bg-raised hover:duration-0 lg:min-h-64 lg:p-8"
               >
-                <span className="tabular text-sm text-ink-3 group-hover:text-ink">{pluralCoaches(counts[i])}</span>
+                <span className="flex items-center justify-between gap-2">
+                  <SportIcon sport={s.id} className="size-7 shrink-0 text-ink-2 group-hover:text-ink lg:size-10" />
+                  <span className="tabular text-sm text-ink-3 group-hover:text-ink">{pluralCoaches(counts[i])}</span>
+                </span>
                 <span>
-                  <span className="display block text-6xl text-ink lg:text-8xl">{s.nameEn}</span>
+                  <span className="display block text-[clamp(2rem,10vw,3.75rem)] text-ink lg:text-[clamp(3rem,5.5vw,6rem)]">{s.nameEn}</span>
                   {s.detailEn && <span className="mt-2 block text-ink-2 lg:text-lg">{s.detailEn}</span>}
                 </span>
               </Link>
@@ -190,7 +194,7 @@ export default async function Home() {
 
       <p className="px-4 py-8 text-sm text-ink-3 lg:px-10">
         Are you a coach?{" "}
-        <Link href="/coach/sign-in" className="font-medium text-ink-2 underline hover:text-ink">
+        <Link href="/sign-in?as=coach" className="font-medium text-ink-2 underline hover:text-ink">
           Coach sign-in
         </Link>
       </p>

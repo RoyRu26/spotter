@@ -162,9 +162,24 @@ a {
   background-attachment: fixed;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .sport-icon {
+    --light: max(var(--icon-light, 0%), var(--hover-light, 0%));
+    stroke: color-mix(in srgb, currentColor, var(--signal) var(--light));
+    filter: drop-shadow(0 0 4px color-mix(in srgb, transparent, var(--signal) var(--light)));
+  }
+  :is(a, label):hover .sport-icon {
+    --hover-light: 55%;
+  }
+  label:has(input:checked) .sport-icon {
+    stroke: currentColor;
+    filter: drop-shadow(0 0 3px color-mix(in srgb, transparent, currentColor var(--light)));
+  }
+}
+
 /* Landing headline lines rise into place, staggered by --delay. */
 .rise {
-  animation: numeral-in 800ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) both;
+  animation: numeral-in 600ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) both;
 }
 
 /*
@@ -180,7 +195,7 @@ a {
   }
 }
 .start-light {
-  --step: 180ms;
-  --out: calc(var(--step) * 5 + 320ms);
+  --step: 90ms;
+  --out: calc(var(--step) * 5 + 150ms);
   animation: start-light calc(var(--out) - var(--i) * var(--step)) linear calc(200ms + var(--i) * var(--step));
 }

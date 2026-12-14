@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { SignInPrompt } from "@/components/SignInPrompt";
 import { pageFields } from "@/lib/coachEdit";
 import { getOwnCoach, listSports } from "@/lib/coaches";
 import { cities } from "@/lib/data/sports";
@@ -19,7 +19,7 @@ export default function EditPage() {
 
 async function EditContent() {
   const own = await getOwnCoach();
-  if (!own) redirect("/coach/sign-in");
+  if (!own) return <SignInPrompt as="coach" next="/coach/edit">Sign in as a coach to edit your page.</SignInPrompt>;
   const sports = await listSports();
   return (
     <EditForm

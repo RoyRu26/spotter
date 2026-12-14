@@ -99,3 +99,43 @@ export interface SearchFilters {
   minRating?: 4;
   sort?: SortKey;
 }
+
+/** SPEC booking states. "expired" and auto-"completed" are derived from time, see bookingRules. */
+export type BookingStatus =
+  | "requested"
+  | "confirmed"
+  | "declined"
+  | "expired"
+  | "cancelled"
+  | "completed"
+  | "no_show";
+
+export interface BookingReview {
+  stars: 1 | 2 | 3 | 4 | 5;
+  text?: string;
+  coachReply?: string;
+  /** Local Israel time, "YYYY-MM-DDTHH:MM" */
+  createdAt: string;
+}
+
+export interface Booking {
+  id: string;
+  clientId: string;
+  coachId: string;
+  format: Format;
+  /** Local Israel wall-clock time, "YYYY-MM-DDTHH:MM". */
+  startsAt: string;
+  endsAt: string;
+  price: number;
+  clientNote?: string;
+  status: BookingStatus;
+  cancelledBy?: "client" | "coach";
+  createdAt: string;
+  review?: BookingReview;
+}
+
+export interface Client {
+  id: string;
+  name: string;
+  city: string;
+}

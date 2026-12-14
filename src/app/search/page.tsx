@@ -1,8 +1,9 @@
+import { SportIcon } from "@/components/SportIcon";
 import { SlidersHorizontal, X } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CoachRow } from "@/components/CoachRow";
-import { countCoaches, listCities, listSports, searchCoaches, suggestFilterToRemove } from "@/lib/coaches";
+import { countCoaches, listCities, listSports, searchCoachesLive, suggestFilterToRemove } from "@/lib/coaches";
 import { describeFilter } from "@/lib/filterLabels";
 import { parseFilters, searchHref, type RawSearchParams } from "@/lib/filters";
 import { filterNameLabels, pluralCoaches, sortLabels } from "@/lib/labels";
@@ -29,7 +30,7 @@ async function SearchResults({ searchParams }: { searchParams: Promise<RawSearch
 
   if (!sport) return <SportPicker sports={sports} filters={{ ...filters, sport: undefined }} />;
 
-  const [results, cities] = await Promise.all([searchCoaches(filters), listCities()]);
+  const [results, cities] = await Promise.all([searchCoachesLive(filters), listCities()]);
   const sportName = (ids: string[]) =>
     ids.map((id) => sports.find((s) => s.id === id)?.nameEn).filter(Boolean).join(", ");
   const active = activeFilterKeys(filters);
@@ -65,7 +66,7 @@ async function SearchResults({ searchParams }: { searchParams: Promise<RawSearch
         <div className="flex items-center gap-3">
           <Link
             href={searchHref(filters, "/search/filters")}
-            className="inline-flex min-h-11 lg:hidden items-center gap-2 border border-line-strong px-4 text-sm font-medium text-ink hover:border-ink"
+            className="inline-flex min-h-11 lg:hidden items-center gap-2 border border-line-strong bg-canvas px-4 text-sm font-medium text-ink hover:border-ink"
           >
             <SlidersHorizontal aria-hidden className="size-4" />
             Filters
@@ -164,15 +165,15 @@ async function SportPicker({ sports, filters }: { sports: Sport[]; filters: Sear
           <li key={s.id} className="lg:bg-canvas lg:first:col-span-3">
             <Link
               href={searchHref({ ...filters, sport: s.id })}
-              className="group flex items-end justify-between gap-4 px-4 pb-3 pt-5 hover:bg-raised lg:min-h-64 lg:transition-colors lg:duration-500 lg:hover:duration-0 lg:flex-col-reverse lg:items-start lg:px-8 lg:py-8"
+              className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 px-4 py-4 hover:bg-raised lg:min-h-64 lg:grid-cols-[1fr_auto] lg:content-between lg:gap-y-6 lg:p-8"
             >
-              <span>
-                <span className="display block text-6xl text-ink lg:text-8xl">{s.nameEn}</span>
-                {s.detailEn && <span className="mt-1 block text-sm text-ink-2 lg:mt-2 lg:text-lg">{s.detailEn}</span>}
+              <SportIcon sport={s.id} className="row-span-2 size-7 text-ink-2 group-hover:text-ink lg:row-span-1 lg:size-10" />
+              <span className="lg:col-span-2 lg:row-start-2">
+                <span className="display block text-[clamp(2rem,10vw,3.75rem)] text-ink lg:text-[clamp(3rem,5.5vw,6rem)]">{s.nameEn}</span>
+                {s.detailEn && <span className="mt-1 block text-sm text-ink-2 lg:text-lg">{s.detailEn}</span>}
               </span>
-              <span className="tabular mb-1 flex items-center gap-2 text-sm text-ink-3 group-hover:text-ink">
+              <span className="col-start-2 tabular text-sm text-ink-3 group-hover:text-ink lg:row-start-1">
                 {pluralCoaches(counts[i])}
-                <span aria-hidden className="size-2.5 bg-line-strong group-hover:bg-signal" />
               </span>
             </Link>
           </li>

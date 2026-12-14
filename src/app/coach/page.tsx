@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { SignInPrompt } from "@/components/SignInPrompt";
 import { CoachProfileView } from "@/components/CoachProfileView";
-import { getOwnCoach, getReviews, listSports } from "@/lib/coaches";
+import { getOwnCoach, getReviewsLive, listSports } from "@/lib/coaches";
 import type { PageStatus } from "@/lib/session";
 import { demoApprove } from "./actions";
 
@@ -28,11 +28,11 @@ const savedNotes: Record<string, string> = {
 
 async function MyPageContent({ searchParams }: { searchParams: PageProps<"/coach">["searchParams"] }) {
   const own = await getOwnCoach();
-  if (!own) redirect("/coach/sign-in");
+  if (!own) return <SignInPrompt as="coach" next="/coach">Sign in as a coach to see your page.</SignInPrompt>;
   const { coach, status } = own;
   const saved = (await searchParams).saved;
   const note = typeof saved === "string" ? savedNotes[saved] : undefined;
-  const [reviews, sports] = await Promise.all([getReviews(coach.id), listSports()]);
+  const [reviews, sports] = await Promise.all([getReviewsLive(coach.id), listSports()]);
 
   return (
     <>
@@ -90,7 +90,7 @@ function StatusBar({ status, note, coachId }: { status: PageStatus; note?: strin
           </Link>
           <Link
             href={`/coaches/${coachId}`}
-            className="inline-flex min-h-12 items-center border border-line-strong px-6 text-ink hover:bg-raised"
+            className="inline-flex min-h-12 items-center border border-line-strong bg-canvas px-6 text-ink hover:bg-raised"
           >
             View public page
           </Link>

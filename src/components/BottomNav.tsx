@@ -4,17 +4,20 @@ import { CalendarClock, CalendarDays, IdCard, Search, UserRound, type LucideIcon
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export type NavRole = "guest" | "coach";
+export type NavRole = "guest" | "client" | "coach";
 
 type Item = { href: string; label: string; icon: LucideIcon; match: RegExp };
 
 // SPEC tabs. Client: search, bookings, profile. Coach: bookings, calendar, my page, profile.
-const tabs: Record<NavRole, Item[]> = {
-  guest: [
+const clientTabs: Item[] = [
     { href: "/search", label: "Search", icon: Search, match: /^\/search/ },
     { href: "/bookings", label: "Bookings", icon: CalendarDays, match: /^\/bookings/ },
     { href: "/profile", label: "Profile", icon: UserRound, match: /^\/profile/ },
-  ],
+];
+
+const tabs: Record<NavRole, Item[]> = {
+  guest: clientTabs,
+  client: clientTabs,
   coach: [
     { href: "/coach", label: "My page", icon: IdCard, match: /^\/coach(\/edit)?$/ },
     { href: "/coach/bookings", label: "Bookings", icon: CalendarDays, match: /^\/coach\/bookings/ },
@@ -24,7 +27,7 @@ const tabs: Record<NavRole, Item[]> = {
 };
 
 /** Phone screens with their own bottom action bar hide the tabs. */
-const hiddenOn = [/^\/coaches\//, /^\/search\/filters/, /^\/coach\/edit/];
+const hiddenOn = [/^\/coaches\//, /^\/search\/filters/, /^\/coach\/edit/, /^\/bookings\/[^/]+\/review/];
 
 function Tabs({ active, role = "guest" }: { active?: string; role?: NavRole }) {
   const items = tabs[role];
@@ -85,8 +88,16 @@ function TopBar({ active, role = "guest" }: { active?: string; role?: NavRole })
         })}
         {role === "guest" && (
           <Link
-            href="/coach/sign-in"
-            className="my-3 ms-4 flex items-center border border-line-strong px-4 text-sm text-ink hover:bg-raised"
+            href="/sign-in"
+            className="flex items-center px-5 text-sm text-ink-2 hover:text-ink"
+          >
+            Sign in
+          </Link>
+        )}
+        {role === "guest" && (
+          <Link
+            href="/sign-in?as=coach"
+            className="my-3 ms-4 flex items-center border border-line-strong bg-canvas px-4 text-sm text-ink hover:bg-raised"
           >
             For coaches
           </Link>

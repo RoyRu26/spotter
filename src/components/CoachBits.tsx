@@ -12,10 +12,6 @@ function initials(name: string) {
     .join("");
 }
 
-/**
- * The coach's photo in black and white, washed in their accent: the colour
- * keeps each coach recognisable and stops the portraits fighting the page.
- */
 export function CoachPhoto({
   coach,
   sizes,
@@ -30,17 +26,16 @@ export function CoachPhoto({
   position?: string;
 }) {
   return (
-    <span aria-hidden className={`relative block overflow-hidden ${className}`} style={{ background: accentVar(coach.accentColor) }}>
+    <span aria-hidden className={`relative block overflow-hidden bg-raised ${className}`}>
       <Image
         src={coach.photo}
         alt=""
         fill
         sizes={sizes}
         preload={preload}
-        className="object-cover grayscale contrast-[1.1]"
+        className="object-cover"
         style={{ objectPosition: position }}
       />
-      <span className="absolute inset-0 mix-blend-color" style={{ background: accentVar(coach.accentColor) }} />
     </span>
   );
 }
