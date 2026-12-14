@@ -76,7 +76,7 @@ export default async function Home() {
             </span>
           </h1>
           <p className="mt-6 max-w-[34ch] bg-canvas text-lg leading-snug text-ink-2 lg:mt-8 lg:text-xl">
-            Compare personal and group coaches by price, location and level, and see who works with beginners.
+            Discover your next sport. Find your coach. Start on your terms.
           </p>
           <div className="pointer-events-auto mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Link
